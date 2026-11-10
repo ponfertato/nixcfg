@@ -16,12 +16,54 @@
     };
   };
 
-  boot.kernelPackages = pkgs.linuxPackages_zen;
-  boot.loader = {
-    efi.canTouchEfiVariables = true;
-    systemd-boot = {
-      enable = true;
-      configurationLimit = 5;
+  boot = {
+    kernel.sysctl = {
+      "fs.suid_dumpable" = 0;
+      "kernel.core_uses_pid" = 1;
+      "kernel.dmesg_restrict" = 1;
+      "kernel.kptr_restrict" = 2;
+      "kernel.sysrq" = 176;
+      "kernel.yama.ptrace_scope" = 1;
+      "net.core.default_qdisc" = "fq";
+      "net.core.netdev_max_backlog" = 65535;
+      "net.core.somaxconn" = 65535;
+      "net.ipv4.conf.all.accept_redirects" = 0;
+      "net.ipv4.conf.all.accept_source_route" = 0;
+      "net.ipv4.conf.all.rp_filter" = 1;
+      "net.ipv4.conf.all.secure_redirects" = 0;
+      "net.ipv4.conf.all.send_redirects" = 0;
+      "net.ipv4.conf.default.accept_redirects" = 0;
+      "net.ipv4.conf.default.accept_source_route" = 0;
+      "net.ipv4.conf.default.rp_filter" = 1;
+      "net.ipv4.conf.default.secure_redirects" = 0;
+      "net.ipv4.conf.default.send_redirects" = 0;
+      "net.ipv4.icmp_echo_ignore_broadcasts" = 1;
+      "net.ipv4.icmp_ignore_bogus_error_responses" = 1;
+      "net.ipv4.ip_local_port_range" = "32768 65535";
+      "net.ipv4.tcp_congestion_control" = "bbr";
+      "net.ipv4.tcp_fastopen" = 3;
+      "net.ipv4.tcp_keepalive_intvl" = 60;
+      "net.ipv4.tcp_keepalive_probes" = 5;
+      "net.ipv4.tcp_keepalive_time" = 600;
+      "net.ipv4.tcp_max_syn_backlog" = 65535;
+      "net.ipv4.tcp_mtu_probing" = 1;
+      "net.ipv4.tcp_tw_reuse" = 1;
+      "net.ipv6.conf.all.accept_redirects" = 0;
+      "net.ipv6.conf.all.accept_source_route" = 0;
+      "net.ipv6.conf.default.accept_redirects" = 0;
+      "net.ipv6.conf.default.accept_source_route" = 0;
+    };
+    kernelModules = [
+      "tcp_bbr"
+      "sch_fq"
+    ];
+    kernelPackages = pkgs.linuxPackages_zen;
+    loader = {
+      efi.canTouchEfiVariables = true;
+      systemd-boot = {
+        enable = true;
+        configurationLimit = 5;
+      };
     };
   };
 
@@ -63,66 +105,12 @@
     ];
   };
 
-  boot.kernel.sysctl = {
-    "fs.suid_dumpable" = 0;
-    "kernel.core_uses_pid" = 1;
-    "kernel.dmesg_restrict" = 1;
-    "kernel.kptr_restrict" = 2;
-    "kernel.sysrq" = 176;
-    "kernel.yama.ptrace_scope" = 1;
-    "net.core.default_qdisc" = "fq";
-    "net.core.netdev_max_backlog" = 65535;
-    "net.core.rmem_max" = 134217728;
-    "net.core.somaxconn" = 65535;
-    "net.core.wmem_max" = 134217728;
-    "net.ipv4.conf.all.accept_redirects" = 0;
-    "net.ipv4.conf.all.accept_source_route" = 0;
-    "net.ipv4.conf.all.log_martians" = 1;
-    "net.ipv4.conf.all.rp_filter" = 1;
-    "net.ipv4.conf.all.secure_redirects" = 0;
-    "net.ipv4.conf.all.send_redirects" = 0;
-    "net.ipv4.conf.default.accept_redirects" = 0;
-    "net.ipv4.conf.default.accept_source_route" = 0;
-    "net.ipv4.conf.default.log_martians" = 1;
-    "net.ipv4.conf.default.rp_filter" = 1;
-    "net.ipv4.conf.default.secure_redirects" = 0;
-    "net.ipv4.conf.default.send_redirects" = 0;
-    "net.ipv4.icmp_echo_ignore_broadcasts" = 1;
-    "net.ipv4.icmp_ignore_bogus_error_responses" = 1;
-    "net.ipv4.ip_local_port_range" = "1024 65535";
-    "net.ipv4.tcp_congestion_control" = "bbr";
-    "net.ipv4.tcp_fastopen" = 3;
-    "net.ipv4.tcp_fin_timeout" = 30;
-    "net.ipv4.tcp_keepalive_intvl" = 60;
-    "net.ipv4.tcp_keepalive_probes" = 5;
-    "net.ipv4.tcp_keepalive_time" = 600;
-    "net.ipv4.tcp_low_latency" = 1;
-    "net.ipv4.tcp_max_syn_backlog" = 65535;
-    "net.ipv4.tcp_mtu_probing" = 1;
-    "net.ipv4.tcp_rmem" = "4096 87380 134217728";
-    "net.ipv4.tcp_syncookies" = 1;
-    "net.ipv4.tcp_tw_reuse" = 1;
-    "net.ipv4.tcp_wmem" = "4096 65536 134217728";
-    "net.ipv6.conf.all.accept_redirects" = 0;
-    "net.ipv6.conf.all.accept_source_route" = 0;
-    "net.ipv6.conf.default.accept_redirects" = 0;
-    "net.ipv6.conf.default.accept_source_route" = 0;
-  };
-
   networking.firewall = {
     allowedTCPPorts = [
-      21 # FTP
-      25565 # Minecraft
-      27015 # Steam
-      3389 # RDP
-      443 # HTTPS
-      6567 # Mindustry
-      80 # HTTP
+      3389
     ];
     allowedUDPPorts = [
-      27015 # Steam
-      3389 # RDP
-      6567 # Mindustry
+      3389
     ];
   };
 }

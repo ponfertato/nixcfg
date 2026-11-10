@@ -42,7 +42,7 @@
     disabledPlugins = [ "sap" ];
     enable = true;
     powerOnBoot = true;
-    settings.General.ControllerMode = "bredr";
+    settings.General.ControllerMode = "dual";
   };
 
   networking.hostName = "potatoLaptop";
