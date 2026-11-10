@@ -57,10 +57,20 @@
         potatoWork = mkNixosConfig {
           hostName = "potatoWork";
           cpuModule = hardware.nixosModules.common-cpu-intel;
+          extraModules = [
+            hardware.nixosModules.common-gpu-intel
+            hardware.nixosModules.common-pc
+            hardware.nixosModules.common-pc-ssd
+          ];
         };
         potatoLaptop = mkNixosConfig {
           hostName = "potatoLaptop";
           cpuModule = hardware.nixosModules.common-cpu-amd;
+          extraModules = [
+            hardware.nixosModules.common-gpu-amd
+            hardware.nixosModules.common-pc-laptop
+            hardware.nixosModules.common-pc-laptop-ssd
+          ];
         };
       };
     };
