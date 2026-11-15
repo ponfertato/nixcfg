@@ -59,7 +59,6 @@
     unstable.nextcloud-talk-desktop
     unstable.scrcpy
     unstable.telegram-desktop
-    unstable.v2rayn
     unstable.vscodium
   ];
 
@@ -133,6 +132,18 @@
     # withNodeJs = true;
   };
 
+  programs.kdeconnect.enable = true;
+  programs.obs-studio = {
+    enable = true;
+    enableVirtualCamera = true;
+  };
+
+  programs.throne = {
+    enable = true;
+    package = pkgs.unstable.throne;
+    # tunMode.enable = true;
+  };
+
   programs.thunderbird.enable = true;
   programs.bash.shellAliases = {
     ".." = "cd ..";
@@ -146,11 +157,5 @@
     nix-roll = "sudo nixos-rebuild switch --rollback";
     nix-switch = "sudo nixos-rebuild switch --flake .#$(hostname) --impure";
     nix-update = "nix flake update";
-  };
-
-  programs.kdeconnect.enable = true;
-  programs.obs-studio = {
-    enable = true;
-    enableVirtualCamera = true;
   };
 }
