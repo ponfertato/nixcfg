@@ -129,7 +129,6 @@
     enable = true;
     viAlias = true;
     vimAlias = true;
-    # withNodeJs = true;
   };
 
   programs.kdeconnect.enable = true;
@@ -141,7 +140,7 @@
   programs.throne = {
     enable = true;
     package = pkgs.unstable.throne;
-    # tunMode.enable = true;
+    tunMode.enable = true;
   };
 
   programs.thunderbird.enable = true;
