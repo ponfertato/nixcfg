@@ -99,7 +99,7 @@
   };
 
   environment.systemPackages = with pkgs; [
-    unstable.heroic
+    unstable.epic-games-launcher
     unstable.prismlauncher
     unstable.protonup-qt
     unstable.sunvox
