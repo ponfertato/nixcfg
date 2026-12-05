@@ -39,7 +39,6 @@
     curl
     exfatprogs
     fastfetch
-    gimp
     git
     git-credential-oauth
     krita
@@ -57,8 +56,10 @@
     unstable.lazygit
     unstable.nextcloud-client
     unstable.nextcloud-talk-desktop
+    unstable.photocraft
     unstable.scrcpy
     unstable.telegram-desktop
+    unstable.vectorcraft
     unstable.vscodium
   ];
 
