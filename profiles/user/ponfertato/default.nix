@@ -50,7 +50,6 @@
     kdePackages.kate
     kdePackages.partitionmanager
     kdePackages.tokodon
-    unstable.joplin-desktop
     unstable.keepassxc
     unstable.lazydocker
     unstable.lazygit
