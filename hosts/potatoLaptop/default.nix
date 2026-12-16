@@ -93,6 +93,9 @@
     enable = true;
     dedicatedServer.openFirewall = true;
     remotePlay.openFirewall = true;
+    extraCompatPackages = with pkgs; [
+      unstable.proton-ge-bin
+    ];
     extraPackages = with pkgs; [
       unstable.steamvr-linux-fixes
     ];
@@ -101,7 +104,6 @@
   environment.systemPackages = with pkgs; [
     unstable.heroic
     unstable.prismlauncher
-    unstable.protonup-qt
     unstable.sunvox
   ];
 }
